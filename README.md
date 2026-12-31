@@ -43,7 +43,7 @@ omarchy plugin validate ~/.config/omarchy/plugins/io.github.vahidgarousi.fetchly
 ## Privacy & Security
 
 - Talks only to your local user-owned UNIX socket (`$XDG_RUNTIME_DIR/ytdl.sock`) with a 1-second timeout and a 256 KiB response cap.
-- Makes **no** network requests, writes **no** `/tmp` PID files, and requires **no** elevated privileges (`sudo` / `pkexec`).
+- Makes **no** network requests, writes **no** `/tmp` PID files, and requires **no** elevated privileges.
 - All dynamic text uses `textFormat: Text.PlainText`.
 
 ## Removal
