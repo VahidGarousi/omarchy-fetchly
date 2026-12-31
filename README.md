@@ -8,7 +8,7 @@ Bar widget for the [Fetchly](https://github.com/VahidGarousi/Fetchly) media down
 - Includes English (`en`) and Persian (`fa`, RTL) translations via `Commons.Translations`.
 - Zero idle polling: queries only the local user-owned UNIX socket (`$XDG_RUNTIME_DIR/ytdl.sock`) when you open the popup or click **Refresh**.
 
-> Source of truth lives in [`VahidGarousi/Fetchly/omarchy-plugin/`](https://github.com/VahidGarousi/Fetchly/tree/main/omarchy-plugin) and is mirrored to [`VahidGarousi/omarchy-fetchly`](https://github.com/VahidGarousi/omarchy-fetchly) for the Omarchy Plugin Marketplace.
+> Built for the [Fetchly](https://github.com/VahidGarousi/Fetchly) desktop app and `ytdl` daemon.
 
 ## Install
 
