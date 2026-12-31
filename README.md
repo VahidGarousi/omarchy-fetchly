@@ -49,8 +49,8 @@ omarchy plugin validate ~/.config/omarchy/plugins/io.github.vahidgarousi.fetchly
 ## Removal
 
 ```bash
-omarchy bar remove io.github.vahidgarousi.fetchly
 rm -rf ~/.config/omarchy/plugins/io.github.vahidgarousi.fetchly
+# Remove the "io.github.vahidgarousi.fetchly" entry from ~/.config/omarchy/shell.json
 omarchy-shell shell rescanPlugins
 ```
 
