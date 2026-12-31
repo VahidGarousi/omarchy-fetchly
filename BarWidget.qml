@@ -13,6 +13,7 @@ Ui.BarWidget {
   property bool daemonOnline: false
   property int activeJobs: 0
   property int totalJobs: 0
+  property bool launchBusy: false
 
   function close() {
     popupOpen = false
@@ -25,7 +26,22 @@ Ui.BarWidget {
   }
 
   function launchFetchly() {
-    root.bar.run("sh -c 'if command -v gtk-launch >/dev/null 2>&1 && [ -f \"$HOME/.local/share/applications/fetchly.desktop\" ]; then exec gtk-launch fetchly.desktop; elif [ -x \"$HOME/.local/opt/Fetchly/bin/Fetchly\" ]; then exec \"$HOME/.local/opt/Fetchly/bin/Fetchly\"; elif command -v fetchly >/dev/null 2>&1; then exec fetchly; else exec ytdl; fi'")
+    if (root.launchBusy) {
+      return
+    }
+    root.launchBusy = true
+    launchCooldown.restart()
+    root.bar.run(
+      "sh -c 'if pgrep -x Fetchly >/dev/null 2>&1; then " +
+      "if command -v hyprctl >/dev/null 2>&1; then " +
+      "hyprctl dispatch '\\''hl.dsp.focus({ window = \"class:dev-ytdl-desktop-MainKt\" })'\\'' >/dev/null 2>&1 " +
+      "|| hyprctl dispatch focuswindow class:dev-ytdl-desktop-MainKt >/dev/null 2>&1 " +
+      "|| true; fi; exit 0; fi; " +
+      "if command -v gtk-launch >/dev/null 2>&1 && [ -f \"$HOME/.local/share/applications/fetchly.desktop\" ]; then exec gtk-launch fetchly.desktop; " +
+      "elif [ -x \"$HOME/.local/opt/Fetchly/bin/Fetchly\" ]; then exec \"$HOME/.local/opt/Fetchly/bin/Fetchly\"; " +
+      "elif command -v fetchly >/dev/null 2>&1; then exec fetchly; " +
+      "else exec ytdl; fi'"
+    )
   }
 
   function startDaemon() {
@@ -36,6 +52,13 @@ Ui.BarWidget {
   Commons.Translations {
     id: strings
     directory: Qt.resolvedUrl("i18n")
+  }
+
+  Timer {
+    id: launchCooldown
+    interval: 1500
+    repeat: false
+    onTriggered: root.launchBusy = false
   }
 
   Timer {
