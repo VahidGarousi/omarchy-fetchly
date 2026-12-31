@@ -391,12 +391,9 @@ Ui.BarWidget {
             }
             Ui.HeroButton {
               glyph: "+"
-              tooltip: strings.t("open_app")
+              tooltip: strings.t("action_paste")
               fontFamily: Commons.Style.font.family
-              onClicked: {
-                root.close()
-                root.launchFetchly()
-              }
+              onClicked: root.pasteAndQueue()
             }
           }
         }
