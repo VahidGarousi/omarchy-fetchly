@@ -26,5 +26,10 @@
   "refresh": "Refresh",
   "hint_queued": "Queued",
   "hint_no_url": "No URL",
-  "hint_error": "Failed"
+  "hint_error": "Failed",
+  "tip_pause": "Pause",
+  "tip_resume": "Resume",
+  "tip_retry": "Retry",
+  "tip_play": "Open file",
+  "tip_folder": "Open folder"
 }

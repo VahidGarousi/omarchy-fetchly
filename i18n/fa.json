@@ -26,5 +26,10 @@
   "refresh": "به‌روزرسانی",
   "hint_queued": "افزوده شد",
   "hint_no_url": "لینکی نیست",
-  "hint_error": "خطا"
+  "hint_error": "خطا",
+  "tip_pause": "توقف",
+  "tip_resume": "ادامه",
+  "tip_retry": "تلاش مجدد",
+  "tip_play": "باز کردن فایل",
+  "tip_folder": "باز کردن پوشه"
 }

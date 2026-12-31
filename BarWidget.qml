@@ -90,6 +90,7 @@ Ui.BarWidget {
     launchCooldown.restart()
     root.bar.run(
       "sh -c 'if pgrep -x Fetchly >/dev/null 2>&1; then " +
+      "SIG=\"${XDG_STATE_HOME:-$HOME/.local/state}/fetchly/show.signal\"; mkdir -p \"$(dirname \"$SIG\")\" && date +%s > \"$SIG\"; " +
       "if command -v hyprctl >/dev/null 2>&1; then " +
       "hyprctl dispatch '\\''hl.dsp.focus({ window = \"class:dev-ytdl-desktop-MainKt\" })'\\'' >/dev/null 2>&1 " +
       "|| hyprctl dispatch focuswindow class:dev-ytdl-desktop-MainKt >/dev/null 2>&1 " +
@@ -105,14 +106,21 @@ Ui.BarWidget {
     root.bar.run("sh -c 'xdg-open \"$HOME/Downloads\" >/dev/null 2>&1 &'")
   }
 
-  function openPath(targetPath) {
+  function openPath(targetPath, fallbackDir) {
     var safe = String(targetPath || "")
-    if (safe === "") {
+    var fb = String(fallbackDir || "")
+    if (safe === "" && fb === "") {
       openDownloadsFolder()
       return
     }
     if (!actionProc.running) {
-      actionProc.command = ["xdg-open", safe]
+      actionProc.command = [
+        "python3", "-c",
+        "import os,subprocess,sys; p=sys.argv[1]; fb=sys.argv[2]; " +
+        "t=p if (p and os.path.exists(p)) else (fb if (fb and os.path.exists(fb)) else os.path.expanduser('~/Downloads')); " +
+        "subprocess.Popen(['xdg-open',t],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)",
+        safe, fb
+      ]
       actionProc.running = true
     }
   }
@@ -140,7 +148,10 @@ Ui.BarWidget {
   }
 
   function startDaemon() {
-    root.bar.run("ytdl daemon")
+    root.bar.run(
+      "sh -c 'if command -v ytdl >/dev/null 2>&1; then exec ytdl daemon; " +
+      "elif [ -x \"$HOME/.local/bin/ytdl\" ]; then exec \"$HOME/.local/bin/ytdl\" daemon; fi'"
+    )
     refreshDelay.restart()
   }
 
@@ -224,7 +235,7 @@ Ui.BarWidget {
         } else if (out === "NO_URL") {
           root.statusHint = strings.t("hint_no_url")
         } else if (out === "OFFLINE") {
-          root.statusHint = strings.t("daemon_offline")
+          root.statusHint = strings.t("status_offline")
         } else {
           root.statusHint = strings.t("hint_error")
         }
@@ -273,6 +284,7 @@ Ui.BarWidget {
       "    'total_bytes':int(j.get('total_bytes') or 0),\n" +
       "    'speed_bps':float(j.get('speed_bps') or 0),\n" +
       "    'output':str(outs[0]) if outs else str(j.get('output_dir','')),\n" +
+      "    'folder':os.path.dirname(str(outs[0])) if outs else str(j.get('output_dir','')),\n" +
       "    'output_dir':str(j.get('output_dir',''))\n" +
       "  })\n" +
       "print(json.dumps({'online':True,'active':len(active),'total':len(jobs),'speed':speed,'jobs':top}))"
@@ -479,6 +491,7 @@ Ui.BarWidget {
                 Ui.PanelActionButton {
                   visible: jobItem.jobActive
                   iconText: "󰏤"
+                  tooltipText: strings.t("tip_pause")
                   foreground: Commons.Color.popups.text
                   fontFamily: Commons.Style.font.family
                   fontSize: Commons.Style.font.caption
@@ -489,6 +502,7 @@ Ui.BarWidget {
                 Ui.PanelActionButton {
                   visible: jobItem.jobPaused || jobItem.jobFailed
                   iconText: jobItem.jobFailed ? "󰑐" : "󰐊"
+                  tooltipText: jobItem.jobFailed ? strings.t("tip_retry") : strings.t("tip_resume")
                   foreground: Commons.Color.popups.text
                   fontFamily: Commons.Style.font.family
                   fontSize: Commons.Style.font.caption
@@ -499,26 +513,28 @@ Ui.BarWidget {
                 Ui.PanelActionButton {
                   visible: jobItem.jobDone
                   iconText: "󰐊"
+                  tooltipText: strings.t("tip_play")
                   foreground: Commons.Color.popups.text
                   fontFamily: Commons.Style.font.family
                   fontSize: Commons.Style.font.caption
                   size: Commons.Style.space(22)
                   onClicked: {
                     root.close()
-                    root.openPath(modelData.output)
+                    root.openPath(modelData.output, modelData.folder || modelData.output_dir)
                   }
                 }
 
                 Ui.PanelActionButton {
                   visible: jobItem.jobDone
                   iconText: "󰉋"
+                  tooltipText: strings.t("tip_folder")
                   foreground: Commons.Color.popups.text
                   fontFamily: Commons.Style.font.family
                   fontSize: Commons.Style.font.caption
                   size: Commons.Style.space(22)
                   onClicked: {
                     root.close()
-                    root.openPath(modelData.output_dir)
+                    root.openPath(modelData.folder || modelData.output_dir, modelData.output_dir)
                   }
                 }
               }
