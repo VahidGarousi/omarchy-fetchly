@@ -1,0 +1,10 @@
+{
+  "title": "Fetchly",
+  "tooltip_online": "Fetchly daemon connected",
+  "tooltip_offline": "Fetchly daemon offline",
+  "active_summary": "%1 active · %2 total",
+  "daemon_offline": "Daemon offline. Click Start daemon or open Fetchly.",
+  "open_app": "Open Fetchly",
+  "start_daemon": "Start daemon",
+  "refresh": "Refresh"
+}

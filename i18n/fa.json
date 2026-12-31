@@ -1,0 +1,10 @@
+{
+  "title": "Fetchly",
+  "tooltip_online": "سرویس Fetchly متصل است",
+  "tooltip_offline": "سرویس Fetchly خاموش است",
+  "active_summary": "%1 فعال · %2 کل",
+  "daemon_offline": "سرویس پس‌زمینه خاموش است. روی شروع سرویس کلیک کنید یا Fetchly را باز کنید.",
+  "open_app": "باز کردن Fetchly",
+  "start_daemon": "شروع سرویس",
+  "refresh": "به‌روزرسانی"
+}

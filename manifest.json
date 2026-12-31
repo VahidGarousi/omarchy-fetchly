@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.vahidgarousi.fetchly",
+  "name": "Fetchly",
+  "version": "1.0.0",
+  "author": "Vahid Garousi",
+  "license": "MIT",
+  "description": "Queue status, quick launcher, and daemon control for the Fetchly media downloader.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Fetchly",
+    "description": "Shows active Fetchly downloads with quick launch and daemon controls.",
+    "category": "Utilities",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}
